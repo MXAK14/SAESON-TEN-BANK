@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة الحساب البنكي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: 
+                url('https://i.imgur.com/rBdSxVG.png') center/90% no-repeat,
+                #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: none;
+            z-index: -2;
+        }
+        
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: none;
+            z-index: -1;
+        }
+        
+        .bank-card {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                0 15px 35px rgba(171, 41, 71, 0.1),
+                0 5px 15px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 0 1px rgba(171, 41, 71, 0.2);
+            border: 1px solid rgba(171, 41, 71, 0.3);
+            animation: slideUp 1.5s ease-out;
+            transform-origin: bottom;
+            position: relative;
+        }
+        
+        .top-title {
+            position: absolute;
+            top: 40px;
+            left: 36%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+        
+        .top-title h1 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #AB2947;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #AB2947;
+            animation: fadeInDown 0.6s ease-out;
+            animation-delay: 0.1s;
+            animation-fill-mode: both;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 180px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .company-info h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #AB2947;
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+        }
+        
+        .account-details {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .detail-row {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 15px;
+            background: rgba(248, 250, 252, 0.6);
+            border-radius: 10px;
+            border-right: 4px solid #AB2947;
+            margin-bottom: 4px;
+            gap: 6px;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .detail-row:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+        
+        .detail-row:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #AB2947;
+            letter-spacing: 0.2px;
+            flex-shrink: 0;
+        }
+        
+        .detail-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            font-family: 'Cairo', sans-serif;
+            letter-spacing: 0.5px;
+            direction: ltr;
+            text-align: left;
+            white-space: nowrap;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(171, 41, 71, 0.3);
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .bank-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(171, 41, 71, 0.4);
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+            animation-delay: 0.7s;
+            animation-fill-mode: both;
+        }
+        
+        .bank-logo {
+            width: 100px;
+            height: auto;
+            margin: 0 auto;
+            filter: drop-shadow(0 2px 4px rgba(171, 41, 71, 0.2));
+        }
+        
+        .bank-logo img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        
+        @keyframes slideUp {
+            0% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInDown {
+            0% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .bank-card {
+                width: 100%;
+                padding: 20px;
+            }
+            
+            .logo-section {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .top-title {
+                left: 46%;
+            }
+            
+            .top-title h1 {
+                font-size: 14px;
+            }
+            
+            .detail-value {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bank-card">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="https://i.imgur.com/rBdSxVG.png" alt="لوقو المؤسسة">
+                </div>
+            </div>
+        </div>
+        
+        <div class="account-details">
+            <div class="detail-row">
+                <div class="detail-label">رقم الحساب:</div>
+                <div class="detail-value">68206055720000</div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-label">رقم الآيبان:</div>
+                <div class="detail-value">SA5405000068206055720000</div>
+            </div>
+        </div>
+        
+        <div class="bank-info">
+            <div class="bank-logo">
+                <img src="https://salogos.org/wp-content/uploads/2021/12/Alinma.png" alt="بنك الإنماء">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
